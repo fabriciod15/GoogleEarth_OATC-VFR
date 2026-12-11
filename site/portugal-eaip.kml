@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Portugal eAIP — English</name>
+    <description>Visualization aid only — NOT FOR NAVIGATION OR FLIGHT PLANNING. This file is a structured shell: no geographic features have been approved or published. Source: NAV Portugal English eAIP, AIP Amendment AIRAC 008-2026, effective 26-Nov-2026. New source changes require human geometry review before publication.</description>
+    <ExtendedData>
+      <Data name="source"><value>NAV Portugal English eAIP</value></Data>
+      <Data name="source_page"><value>https://ais.nav.pt/eaip-downloads-en/</value></Data>
+      <Data name="source_release"><value>AIP Amendment AIRAC 008-2026</value></Data>
+      <Data name="effective_date"><value>26-Nov-2026</value></Data>
+      <Data name="geometry_status"><value>No geometries approved; folders are intentionally empty</value></Data>
+      <Data name="safety"><value>Visualization aid only; not for navigation or flight planning</value></Data>
+    </ExtendedData>
+    <Folder>
+      <name>ATS airspace — FIR, UIR, CTA, TMA and other controlled airspace</name>
+      <description>Empty pending human validation of source geometry.</description>
+    </Folder>
+    <Folder>
+      <name>ATS routes and reporting points</name>
+      <description>Empty pending human validation of source geometry.</description>
+    </Folder>
+    <Folder>
+      <name>Navigation aids and significant points</name>
+      <description>Empty pending human validation of source coordinates.</description>
+    </Folder>
+    <Folder>
+      <name>Prohibited, restricted, danger and other warning areas</name>
+      <description>Empty pending human validation of source geometry.</description>
+    </Folder>
+    <Folder>
+      <name>Aerodromes and heliports</name>
+      <description>Empty pending human validation of source coordinates.</description>
+    </Folder>
+    <Folder>
+      <name>Aerodrome movement areas and procedures</name>
+      <description>Empty pending human validation of source geometry.</description>
+    </Folder>
+  </Document>
+</kml>

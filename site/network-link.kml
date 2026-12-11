@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Portugal eAIP (daily hosted layer)</name>
+    <description>Visualization aid only; not for navigation or flight planning. Source changes are checked daily, but new geometry requires human review.</description>
+    <NetworkLink>
+      <name>Portugal eAIP — hosted KML</name>
+      <description>Daily-refreshing link to the public KML folder. Import this into your existing Google Earth project; this does not change your project automatically.</description>
+      <Link>
+        <href>https://fabriciod15.github.io/GoogleEarth_OATC-VFR/portugal-eaip.kml</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>86400</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Document>
+</kml>

@@ -1,0 +1,57 @@
+name: Check and publish Portugal eAIP KML
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: portugal-eaip-pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run focused tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate published KML
+        run: python scripts/eaip_monitor.py validate-kml site/portugal-eaip.kml --state config/source-state.json
+      - name: Validate network-link entry point
+        run: python scripts/eaip_monitor.py validate-network-link site/network-link.kml
+      - name: Check official eAIP source
+        run: python scripts/eaip_monitor.py check --state config/source-state.json --report source-review.md
+      - name: Upload source check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eaip-source-check
+          path: source-review.md
+          if-no-files-found: warn
+          retention-days: 30
+
+  publish:
+    needs: verify
+    if: needs.verify.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
